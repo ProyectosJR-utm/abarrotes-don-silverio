@@ -1350,24 +1350,32 @@ async function cargarLugaresAdmin() {
       return
     }
     box.innerHTML = `
-      <table style="width:100%;border-collapse:collapse;text-align:left;font-size:0.85rem;color:#0f2942;">
+      <table style="width:100%;min-width:620px;border-collapse:collapse;text-align:left;font-size:0.86rem;color:#0f2942;">
         <thead>
-          <tr style="border-bottom:2px solid #cfe0f2;color:#1558b0;">
-            <th style="padding:8px;">Punto</th>
-            <th style="padding:8px;">Fecha</th>
-            <th style="padding:8px;">Horario</th>
-            <th style="padding:8px;">Cupo</th>
+          <tr style="border-bottom:2px solid #cfe0f2;color:#1558b0;background:#f8fbff;">
+            <th style="padding:10px 12px;">Punto de entrega</th>
+            <th style="padding:10px 12px;">Fecha y día</th>
+            <th style="padding:10px 12px;">Bloque horario</th>
+            <th style="padding:10px 12px;">Cupo ocupado</th>
           </tr>
         </thead>
         <tbody>
-          ${data.map(h => `
-            <tr style="border-bottom:1px solid #e3eef9;">
-              <td style="padding:8px;">${escHtml(h.punto_entrega)}</td>
-              <td style="padding:8px;">${escHtml(formatoFechaDia(h.fecha_entrega))}</td>
-              <td style="padding:8px;">${escHtml(h.bloque_horario)}</td>
-              <td style="padding:8px;">${Number(h.lugares_ocupados || 0)} / ${Number(h.cupo_maximo || 0)}</td>
-            </tr>
-          `).join('')}
+          ${data.map(h => {
+            const ocup = Number(h.lugares_ocupados || 0)
+            const cupo = Number(h.cupo_maximo || 0)
+            return `
+              <tr style="border-bottom:1px solid #e3eef9;">
+                <td style="padding:10px 12px;font-weight:600;">${escHtml(h.punto_entrega || '-')}</td>
+                <td style="padding:10px 12px;white-space:nowrap;">${escHtml(formatoFechaDia(h.fecha_entrega))}</td>
+                <td style="padding:10px 12px;white-space:nowrap;">${escHtml(h.bloque_horario || '-')}</td>
+                <td style="padding:10px 12px;white-space:nowrap;">
+                  <span style="display:inline-block;background:#eef6fe;color:#1558b0;border:1px solid #c5daf0;border-radius:999px;padding:3px 10px;font-weight:bold;font-size:0.8rem;">
+                    ${ocup} / ${cupo}
+                  </span>
+                </td>
+              </tr>
+            `
+          }).join('')}
         </tbody>
       </table>
     `
@@ -1542,6 +1550,7 @@ window.actualizarEstadoPedido = async function(id, estado) {
 
 async function cargarPedidosAdmin() {
   const box = document.getElementById('admin-pedidos-container')
+  const countEl = document.getElementById('admin-pedidos-contador')
   if (!box) return
   box.innerHTML = 'Cargando pedidos...'
 
@@ -1554,33 +1563,51 @@ async function cargarPedidosAdmin() {
     if (error) throw error
 
     const lista = filtro === 'todos' ? (data || []) : (data || []).filter(p => String(p.estado_pedido || '').toLowerCase() === filtro)
+    if (countEl) {
+      countEl.innerText = `${lista.length} pedido(s) en vista (${filtro === 'todos' ? 'todos los estados' : filtro})`
+    }
+
     if (!lista.length) {
       box.innerHTML = '<p style="color:#557391;">No hay pedidos en este filtro.</p>'
       return
     }
 
     box.innerHTML = `
-      <table style="width:100%;border-collapse:collapse;text-align:left;font-size:0.84rem;color:#0f2942;">
+      <table style="width:100%;min-width:780px;border-collapse:collapse;text-align:left;font-size:0.85rem;color:#0f2942;">
         <thead>
-          <tr style="border-bottom:2px solid #cfe0f2;color:#1558b0;">
-            <th style="padding:8px;">QR</th>
-            <th style="padding:8px;">Producto</th>
-            <th style="padding:8px;">Monto</th>
-            <th style="padding:8px;">Estado</th>
-            <th style="padding:8px;">Cambiar</th>
+          <tr style="border-bottom:2px solid #cfe0f2;color:#1558b0;background:#f8fbff;">
+            <th style="padding:10px 12px;">Código QR</th>
+            <th style="padding:10px 12px;">Producto</th>
+            <th style="padding:10px 12px;">Entrega</th>
+            <th style="padding:10px 12px;">Monto</th>
+            <th style="padding:10px 12px;">Estado</th>
+            <th style="padding:10px 12px;">Cambiar estado</th>
           </tr>
         </thead>
         <tbody>
           ${lista.map(p => {
             const st = String(p.estado_pedido || 'aceptado').toLowerCase()
+            const hor = p.horarios_entregas
+            const entregaTxt = hor
+              ? `${escHtml(hor.punto_entrega || '')}<br><span style="color:#557391;font-size:0.78rem;">${escHtml(formatoFechaDia(p.fecha_entrega_estimada || hor.fecha_entrega))} · ${escHtml(hor.bloque_horario || '')}</span>`
+              : '<span style="color:#557391;">Sin horario</span>'
+
             return `
               <tr style="border-bottom:1px solid #e3eef9;">
-                <td style="padding:8px;font-family:monospace;color:#1558b0;font-weight:bold;">${escHtml(p.codigo_qr || '-')}</td>
-                <td style="padding:8px;">${escHtml(p.productos?.nombre || 'Producto')}</td>
-                <td style="padding:8px;color:#1558b0;font-weight:bold;">$${Number(p.monto_pagado || 0)} MXN</td>
-                <td style="padding:8px;">${escHtml(st)}</td>
-                <td style="padding:8px;">
-                  <select onchange="actualizarEstadoPedido('${escJs(p.id)}',this.value)" style="width:auto;padding:4px 8px;margin:0;font-size:0.8rem;">
+                <td style="padding:10px 12px;font-family:monospace;color:#1558b0;font-weight:bold;white-space:nowrap;">${escHtml(p.codigo_qr || '-')}</td>
+                <td style="padding:10px 12px;min-width:160px;">
+                  <strong>${escHtml(p.productos?.nombre || 'Producto')}</strong>
+                  ${p.entrega_recorrida_semana ? '<div style="margin-top:3px;"><span style="background:#eef6fe;color:#1d6fd8;border:1px solid #b8d1ea;border-radius:6px;padding:2px 6px;font-size:0.72rem;font-weight:600;">+1 semana</span></div>' : ''}
+                </td>
+                <td style="padding:10px 12px;min-width:190px;">${entregaTxt}</td>
+                <td style="padding:10px 12px;color:#1558b0;font-weight:bold;white-space:nowrap;">$${Number(p.monto_pagado || 0)} MXN</td>
+                <td style="padding:10px 12px;white-space:nowrap;">
+                  <span style="display:inline-block;background:#f3f8fd;color:#0f2942;border:1px solid #c5daf0;border-radius:999px;padding:3px 9px;font-size:0.78rem;font-weight:600;">
+                    ${escHtml(st)}
+                  </span>
+                </td>
+                <td style="padding:10px 12px;white-space:nowrap;">
+                  <select onchange="actualizarEstadoPedido('${escJs(p.id)}',this.value)" style="width:auto;min-width:155px;padding:6px 8px;margin:0;font-size:0.8rem;">
                     ${ESTADOS_PEDIDO.map(opt => `<option value="${opt}" ${st === opt ? 'selected' : ''}>${opt}</option>`).join('')}
                   </select>
                 </td>
@@ -1708,3 +1735,4 @@ async function procesarQrEntrega(codigo) {
     alert('No se pudo confirmar la entrega.')
   }
 }
+```[cite: 14]
