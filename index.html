@@ -591,14 +591,28 @@
     <div id="tab-lugares" class="tab-content">
       <div class="form-box">
         <h3 style="margin: 0 0 12px 0; color: #1558b0;">Agregar Punto de Entrega y Fecha</h3>
-        <div class="form-grid">
-          <input type="text" id="new-hor-punto" placeholder="Punto de entrega (ej. Local / Plaza)" />
-          <input type="date" id="new-hor-fecha" />
-          <input type="text" id="new-hor-bloque" placeholder="Bloque horario (ej. 16:00 - 17:30)" />
-          <input type="number" min="1" id="new-hor-cupo" placeholder="Cupo máximo (ej. 10)" />
-          <button class="btn-primary" style="margin: 0;" onclick="crearHorarioAdmin()">
-            Agregar Fecha
-          </button>
+        <div class="form-grid" style="grid-template-columns: repeat(3, minmax(180px, 1fr)); gap: 12px;">
+          <div>
+            <label for="new-hor-punto" style="display:block;font-size:0.78rem;font-weight:600;color:#27496d;margin-bottom:4px;">Punto de entrega</label>
+            <input type="text" id="new-hor-punto" placeholder="Ej. Local / Plaza" />
+          </div>
+          <div>
+            <label for="new-hor-fecha" style="display:block;font-size:0.78rem;font-weight:600;color:#27496d;margin-bottom:4px;">Fecha de entrega</label>
+            <input type="date" id="new-hor-fecha" />
+          </div>
+          <div>
+            <label for="new-hor-bloque" style="display:block;font-size:0.78rem;font-weight:600;color:#27496d;margin-bottom:4px;">Bloque horario</label>
+            <input type="text" id="new-hor-bloque" placeholder="Ej. 16:00 - 17:30" />
+          </div>
+          <div>
+            <label for="new-hor-cupo" style="display:block;font-size:0.78rem;font-weight:600;color:#27496d;margin-bottom:4px;">Cupo máximo</label>
+            <input type="number" min="1" id="new-hor-cupo" placeholder="Ej. 10" />
+          </div>
+          <div style="grid-column: span 2; display: flex; align-items: flex-end;">
+            <button class="btn-primary" style="margin: 0; height: 40px;" onclick="crearHorarioAdmin()">
+              Agregar Fecha
+            </button>
+          </div>
         </div>
       </div>
 
@@ -606,21 +620,26 @@
     </div>
 
     <div id="tab-pedidos" class="tab-content">
-      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px;">
-        <h3 style="margin: 0; color: #1558b0;">Control de Pedidos y Entregas</h3>
-        <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
-          <select id="filtro-estado-pedido" onchange="cargarPedidosAdmin()" style="width: auto; margin: 0; padding: 7px 10px;">
-            <option value="todos">Todos los estados</option>
-            <option value="aceptado">aceptado</option>
-            <option value="confirmacion de pago">confirmacion de pago</option>
-            <option value="pagado">pagado</option>
-            <option value="entregado">entregado</option>
-            <option value="cancelado">cancelado</option>
-          </select>
+      <div style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid #e3eef9;">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;">
+          <div>
+            <h3 style="margin: 0; color: #1558b0;">Control de Pedidos y Entregas</h3>
+            <small id="admin-pedidos-contador" style="color: #557391;">Mostrando pedidos</small>
+          </div>
+          <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
+            <select id="filtro-estado-pedido" onchange="cargarPedidosAdmin()" style="width: auto; min-width: 175px; margin: 0; padding: 8px 10px;">
+              <option value="todos">Todos los estados</option>
+              <option value="aceptado">aceptado</option>
+              <option value="confirmacion de pago">confirmacion de pago</option>
+              <option value="pagado">pagado</option>
+              <option value="entregado">entregado</option>
+              <option value="cancelado">cancelado</option>
+            </select>
 
-          <button class="pill-btn" style="background: #1d6fd8; border-color: #1d6fd8; color: #ffffff;" onclick="abrirEscanerQrAdmin('pedidos')">
-            📷 Escanear QR
-          </button>
+            <button class="pill-btn" style="background: #1d6fd8; border-color: #1d6fd8; color: #ffffff;" onclick="abrirEscanerQrAdmin('pedidos')">
+              📷 Escanear QR
+            </button>
+          </div>
         </div>
       </div>
 
