@@ -3,127 +3,88 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Abarrotes don Silverio</title>
+  <link rel="icon" href="data:," />
+  <title>Abarrotes Don Silverio</title>
   <style>
     * {
       box-sizing: border-box;
+      border-radius: 0 !important;
     }
 
     body {
+      font-family: Arial, sans-serif;
       margin: 0;
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      background-color: #f4f8fc;
-      color: #0f2942;
-    }
-
-    button,
-    input,
-    select,
-    textarea {
-      font-family: inherit;
-    }
-
-    button {
-      transition: opacity 0.2s ease, transform 0.15s ease, border-color 0.2s ease, background-color 0.2s ease;
-    }
-
-    button:hover {
-      opacity: 0.95;
-    }
-
-    button:active {
-      transform: scale(0.99);
+      background-color: #111;
+      color: #f4f4f4;
     }
 
     input,
     select,
     textarea {
       width: 100%;
-      padding: 10px 12px;
-      margin: 6px 0;
-      border-radius: 8px;
-      border: 1px solid #c3d7ec;
-      background-color: #ffffff;
-      color: #0f2942;
+      padding: 9px 10px;
+      margin: 5px 0;
+      background-color: #262626;
+      color: #fff;
+      border: 1px solid #555;
     }
 
     input::placeholder,
     textarea::placeholder {
-      color: #6b85a0;
+      color: #9e9e9e;
     }
 
-    input:focus,
-    select:focus,
-    textarea:focus {
-      outline: none;
-      border-color: #1d6fd8;
-      box-shadow: 0 0 0 2px rgba(29, 111, 216, 0.14);
+    button {
+      cursor: pointer;
     }
 
     /* Pantalla de bienvenida */
     #welcome-screen {
-      min-height: 100vh;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 24px;
-      background: linear-gradient(180deg, #e3f0fc 0%, #f7fbff 65%, #ffffff 100%);
+      min-height: 100vh;
+      padding: 20px;
+      background: #111;
     }
 
     .welcome-card {
       width: 100%;
-      max-width: 440px;
-      background: #ffffff;
-      border: 1px solid #cfe0f2;
-      border-radius: 14px;
+      max-width: 430px;
+      background: #1e1e1e;
+      border: 1px solid #333;
       padding: 28px 24px;
-      box-shadow: 0 14px 34px rgba(15, 41, 66, 0.1);
-    }
-
-    .brand-title {
-      margin: 0;
-      text-align: center;
-      color: #1558b0;
-      font-size: 1.85rem;
-    }
-
-    .brand-subtitle {
-      margin: 6px 0 20px 0;
-      text-align: center;
-      color: #4a6885;
-      font-size: 0.9rem;
     }
 
     .mode-switch {
       display: flex;
-      gap: 8px;
-      margin-bottom: 14px;
+      gap: 6px;
+      margin-bottom: 12px;
     }
 
     .mode-btn {
       flex: 1;
       padding: 9px;
-      border-radius: 8px;
-      border: 1px solid #b9d1ea;
-      background: #edf5fd;
-      color: #1558b0;
+      border: 1px solid #555;
+      background: #262626;
+      color: #ddd;
       font-weight: bold;
-      cursor: pointer;
     }
 
     .mode-btn.active {
-      background: #1d6fd8;
-      border-color: #1d6fd8;
-      color: #ffffff;
+      background: #007bff;
+      border-color: #007bff;
+      color: #fff;
     }
 
     .login-divider {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       margin: 12px 0;
-      color: #65829e;
-      font-size: 0.8rem;
+      color: #999;
+      font-size: 12px;
     }
 
     .login-divider::before,
@@ -131,43 +92,36 @@
       content: "";
       flex: 1;
       height: 1px;
-      background: #d5e4f3;
+      background: #333;
     }
 
     .btn-primary {
       width: 100%;
-      padding: 11px 14px;
+      padding: 10px;
       border: none;
-      border-radius: 8px;
-      background: #1d6fd8;
-      color: #ffffff;
+      background: #007bff;
+      color: #fff;
       font-weight: bold;
-      font-size: 0.95rem;
-      cursor: pointer;
       margin-top: 8px;
     }
 
     .btn-secondary {
       width: 100%;
-      padding: 10px 14px;
-      border: 1px solid #b8d1ea;
-      border-radius: 8px;
-      background: #f2f8fe;
-      color: #1558b0;
+      padding: 10px;
+      border: 1px solid #555;
+      background: #2b2b2b;
+      color: #fff;
       font-weight: bold;
-      font-size: 0.9rem;
-      cursor: pointer;
       margin-top: 8px;
     }
 
     .btn-admin-link {
       width: 100%;
-      padding: 9px;
+      padding: 8px;
       border: none;
       background: transparent;
-      color: #3c6288;
-      font-size: 0.85rem;
-      cursor: pointer;
+      color: #aaa;
+      font-size: 13px;
       margin-top: 12px;
       text-decoration: underline;
     }
@@ -175,7 +129,7 @@
     /* App principal cliente */
     #main-app {
       display: none;
-      max-width: 1140px;
+      max-width: 1120px;
       margin: 0 auto;
       padding: 20px;
     }
@@ -185,13 +139,11 @@
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
-      background: #ffffff;
-      border: 1px solid #cfe0f2;
-      border-radius: 12px;
-      padding: 14px 18px;
-      margin-bottom: 18px;
-      box-shadow: 0 4px 14px rgba(15, 41, 66, 0.05);
+      gap: 10px;
+      background: #1e1e1e;
+      border: 1px solid #333;
+      padding: 12px 16px;
+      margin-bottom: 16px;
     }
 
     .user-meta {
@@ -201,6 +153,24 @@
       gap: 8px;
     }
 
+    .badge-nivel {
+      font-size: 12px;
+      font-weight: bold;
+      padding: 3px 8px;
+      border: 1px solid #555;
+    }
+
+    .badge-estandar {
+      background: #262626;
+      color: #ccc;
+    }
+
+    .badge-premium {
+      background: #3b2d00;
+      color: #ffd54f;
+      border-color: #f39c12;
+    }
+
     .top-actions {
       display: flex;
       flex-wrap: wrap;
@@ -208,33 +178,29 @@
     }
 
     .pill-btn {
-      padding: 9px 13px;
-      border-radius: 8px;
-      border: 1px solid #b8d1ea;
-      background: #eef6fe;
-      color: #1558b0;
+      padding: 8px 14px;
+      border: 1px solid #555;
+      background: #2b2b2b;
+      color: #fff;
       font-weight: bold;
-      font-size: 0.85rem;
-      cursor: pointer;
+      font-size: 13px;
     }
 
     .pill-cart {
-      background: #1d6fd8;
-      border-color: #1d6fd8;
-      color: #ffffff;
+      background: #28a745;
+      border-color: #28a745;
+      color: #fff;
     }
 
-    /* Buscador y filtros multicategoría */
+    /* Buscador grande + filtros rápidos + filtros completos */
     .catalog-filters {
       display: flex;
       flex-direction: column;
-      gap: 12px;
-      background: #ffffff;
-      border: 1px solid #cfe0f2;
-      border-radius: 12px;
-      padding: 16px;
+      gap: 10px;
+      background: #1e1e1e;
+      border: 1px solid #333;
+      padding: 14px;
       margin-bottom: 18px;
-      box-shadow: 0 4px 14px rgba(15, 41, 66, 0.05);
     }
 
     .search-hero-row {
@@ -244,24 +210,44 @@
     #catalog-search {
       width: 100%;
       margin: 0;
-      padding: 14px 16px;
-      font-size: 1.05rem;
-      border-radius: 10px;
-      border: 1px solid #adc9e6;
-      background-color: #f8fbff;
-      color: #0f2942;
+      padding: 13px 14px;
+      font-size: 16px;
+      background-color: #262626;
+      color: #fff;
+      border: 1px solid #666;
     }
 
     #catalog-search:focus {
-      border-color: #1d6fd8;
-      background-color: #ffffff;
-      box-shadow: 0 0 0 2px rgba(29, 111, 216, 0.16);
+      outline: none;
+      border-color: #007bff;
+    }
+
+    .quick-categories-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .quick-chip {
+      padding: 6px 12px;
+      border: 1px solid #555;
+      background: #262626;
+      color: #ddd;
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    .quick-chip.active {
+      background: #007bff;
+      border-color: #007bff;
+      color: #fff;
     }
 
     .catalog-secondary-controls {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 10px;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 8px;
       align-items: center;
     }
 
@@ -278,7 +264,7 @@
     /* Panel admin */
     #admin-dashboard {
       display: none;
-      max-width: 1220px;
+      max-width: 1200px;
       margin: 0 auto;
       padding: 20px;
     }
@@ -288,46 +274,41 @@
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
-      background: #ffffff;
-      border: 1px solid #cfe0f2;
-      border-radius: 12px;
-      padding: 16px 20px;
-      margin-bottom: 16px;
-      box-shadow: 0 4px 14px rgba(15, 41, 66, 0.05);
+      gap: 10px;
+      background: #1e1e1e;
+      border: 1px solid #333;
+      padding: 14px 18px;
+      margin-bottom: 14px;
     }
 
     .nav-tabs {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 18px;
+      gap: 6px;
+      margin-bottom: 16px;
     }
 
     .nav-tab {
-      padding: 10px 16px;
-      border-radius: 8px;
-      border: 1px solid #b8d1ea;
-      background: #ffffff;
-      color: #1558b0;
+      padding: 9px 14px;
+      border: 1px solid #444;
+      background: #1e1e1e;
+      color: #bbb;
       font-weight: bold;
-      cursor: pointer;
+      font-size: 13px;
     }
 
     .nav-tab.active {
-      background: #1d6fd8;
-      border-color: #1d6fd8;
-      color: #ffffff;
+      background: #007bff;
+      border-color: #007bff;
+      color: #fff;
     }
 
     .tab-content {
       display: none;
-      background: #ffffff;
-      border: 1px solid #cfe0f2;
-      border-radius: 12px;
-      padding: 20px;
+      background: #1e1e1e;
+      border: 1px solid #333;
+      padding: 18px;
       overflow-x: auto;
-      box-shadow: 0 4px 14px rgba(15, 41, 66, 0.05);
     }
 
     .tab-content.active {
@@ -335,17 +316,16 @@
     }
 
     .form-box {
-      background: #f3f8fd;
-      border: 1px solid #cfe0f2;
-      border-radius: 10px;
-      padding: 16px;
-      margin-bottom: 20px;
+      background: #181818;
+      border: 1px solid #333;
+      padding: 14px;
+      margin-bottom: 18px;
     }
 
     .form-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 10px;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 8px;
     }
 
     .form-grid input,
@@ -353,16 +333,81 @@
       margin: 0;
     }
 
+    /* Calendario visual de entregas (Administración) */
+    .admin-calendar-box {
+      background: #181818;
+      border: 1px solid #333;
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+
+    .calendar-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .calendar-weekdays,
+    .calendar-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(38px, 1fr));
+      gap: 4px;
+    }
+
+    .calendar-weekdays div {
+      text-align: center;
+      font-size: 12px;
+      font-weight: bold;
+      color: #aaa;
+      padding: 4px 0;
+    }
+
+    .calendar-day {
+      min-height: 52px;
+      border: 1px solid #333;
+      background: #222;
+      padding: 5px;
+      font-size: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .calendar-day.empty {
+      background: #141414;
+      border-color: #222;
+    }
+
+    .calendar-day.has-orders {
+      border-color: #007bff;
+      background: #17273b;
+    }
+
+    .calendar-day.selected {
+      outline: 2px solid #28a745;
+    }
+
+    .calendar-day-badge {
+      align-self: flex-end;
+      background: #007bff;
+      color: #fff;
+      font-size: 11px;
+      font-weight: bold;
+      padding: 1px 6px;
+    }
+
     /* Modales */
     .modal-overlay {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(15, 41, 66, 0.55);
+      background: rgba(0, 0, 0, 0.78);
       z-index: 1000;
       align-items: center;
       justify-content: center;
-      padding: 16px;
+      padding: 14px;
     }
 
     .modal-card {
@@ -370,11 +415,9 @@
       max-width: 540px;
       max-height: 90vh;
       overflow-y: auto;
-      background: #ffffff;
-      border: 1px solid #c5daf0;
-      border-radius: 14px;
-      padding: 22px;
-      box-shadow: 0 18px 44px rgba(15, 41, 66, 0.25);
+      background: #1e1e1e;
+      border: 1px solid #444;
+      padding: 20px;
     }
 
     .modal-header {
@@ -382,22 +425,34 @@
       justify-content: space-between;
       align-items: center;
       gap: 10px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .modal-header h3 {
       margin: 0;
-      color: #1558b0;
     }
 
     .close-btn {
-      background: #eef6fe;
-      color: #1558b0;
-      border: 1px solid #b8d1ea;
-      border-radius: 6px;
-      padding: 5px 10px;
-      cursor: pointer;
+      background: #333;
+      color: #fff;
+      border: 1px solid #555;
+      padding: 4px 10px;
       font-weight: bold;
+    }
+
+    /* Toast discreto de nuevo pedido */
+    #order-toast {
+      display: none;
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      max-width: 340px;
+      background: #1e1e1e;
+      border: 1px solid #007bff;
+      padding: 12px 14px;
+      z-index: 1500;
+      color: #f4f4f4;
+      font-size: 13px;
     }
   </style>
 </head>
@@ -408,8 +463,10 @@
        ========================================== -->
   <section id="welcome-screen">
     <div class="welcome-card">
-      <h1 class="brand-title">Abarrotes don Silverio</h1>
-      <p class="brand-subtitle">Catálogo multicategoría, apartados, entregas y control de tienda</p>
+      <h2 style="margin: 0 0 6px 0; text-align: center;">Abarrotes Don Silverio</h2>
+      <p style="margin: 0 0 18px 0; text-align: center; color: #aaa; font-size: 13px;">
+        Catálogo, apartados, entregas y control de tienda
+      </p>
 
       <div id="client-options">
         <div class="mode-switch">
@@ -430,7 +487,7 @@
 
           <div class="login-divider">o entra con tu código único</div>
 
-          <input type="text" id="client-unique-code" placeholder="Código único (ej. DS-4821)" />
+          <input type="text" id="client-unique-code" placeholder="Código único (ej. ADS-4821)" />
           <button class="btn-secondary" onclick="entrarConCodigoUnico()">
             Ingresar con mi código
           </button>
@@ -456,8 +513,8 @@
       </div>
 
       <div id="admin-login" style="display: none;">
-        <h3 style="margin: 0 0 10px 0; color: #1558b0;">Panel de Administración (Dueño)</h3>
-        <input type="email" id="admin-email" placeholder="Correo del dueño" />
+        <h3 style="margin: 0 0 10px 0;">Panel de Administración</h3>
+        <input type="email" id="admin-email" placeholder="Correo de administrador" />
         <input type="password" id="admin-password" placeholder="Contraseña" />
         <button class="btn-primary" onclick="verificarAdmin()">Iniciar Sesión</button>
         <button class="btn-secondary" onclick="ocultarAdmin()">Volver al acceso de clientes</button>
@@ -471,12 +528,15 @@
   <main id="main-app">
     <header class="top-bar">
       <div class="user-meta">
-        <strong style="color: #1558b0; font-size: 1.15rem;">Abarrotes don Silverio</strong>
-        <span id="user-badge" style="color: #27496d; font-size: 0.9rem;">Cliente</span>
-        <span id="db-status" style="font-size: 0.8rem; color: #5b7895;"></span>
+        <strong>Abarrotes Don Silverio</strong>
+        <span id="user-badge" style="color: #bbb; font-size: 13px;">Cliente</span>
+        <span id="user-tier-badge" class="badge-nivel badge-estandar">Nivel: Estándar (0%)</span>
       </div>
 
       <div class="top-actions">
+        <button id="btn-volver-admin" class="pill-btn" style="display: none; background: #6f42c1; border-color: #6f42c1;" onclick="volverAPanelAdmin()">
+          Volver a Admin
+        </button>
         <button class="pill-btn" onclick="abrirMisPedidos()">Mis Pedidos</button>
         <button class="pill-btn pill-cart" onclick="abrirCarrito()">
           Carrito (<span id="cart-count">0</span>)
@@ -490,20 +550,19 @@
         <input
           type="text"
           id="catalog-search"
-          placeholder="Buscar producto, categoría, subcategoría o descripción..."
+          placeholder="Buscar producto, presentación o descripción..."
           oninput="filtrarCatalogo()"
         />
       </div>
 
+      <div id="quick-category-chips" class="quick-categories-bar"></div>
+
       <div class="catalog-secondary-controls">
-        <select id="catalog-category-filter" onchange="onCambioCategoriaCatalogo()">
+        <select id="catalog-category-filter" onchange="filtrarCatalogo()">
           <option value="TODAS">Todas las categorías</option>
         </select>
-        <select id="catalog-subcategory-filter" onchange="filtrarCatalogo()">
-          <option value="TODAS">Todas las subcategorías</option>
-        </select>
         <select id="catalog-size-filter" onchange="filtrarCatalogo()">
-          <option value="TODAS">Todas las tallas / presentaciones</option>
+          <option value="TODAS">Todas las presentaciones</option>
         </select>
         <button class="pill-btn" onclick="limpiarFiltrosCatalogo()">Limpiar filtros</button>
       </div>
@@ -518,136 +577,220 @@
   <section id="admin-dashboard">
     <header class="admin-header">
       <div>
-        <h2 style="margin: 0; color: #1558b0;">Abarrotes don Silverio · Administración (Dueño)</h2>
-        <small style="color: #557391;">Gestión de clientes, productos, entregas, pedidos y finanzas</small>
+        <h2 style="margin: 0;">Abarrotes Don Silverio · Administración</h2>
+        <small style="color: #aaa;">Gestión de clientes, productos, entregas, pedidos, compradores y finanzas</small>
       </div>
       <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-        <button class="pill-btn" style="background: #1d6fd8; border-color: #1d6fd8; color: #ffffff;" onclick="abrirEscanerQrAdmin('pedidos')">
-          📷 Escanear QR Entrega
+        <button class="pill-btn" onclick="verComoClienteAdmin()">
+          Ver como cliente
         </button>
-        <button class="pill-btn" onclick="verComoCliente()">
-          Vista Cliente
+        <button class="pill-btn" style="background: #28a745; border-color: #28a745;" onclick="abrirEscanerQrAdmin('pedidos')">
+          Escanear QR Entrega
         </button>
         <button class="pill-btn" onclick="cerrarAdmin()">Cerrar Sesión</button>
       </div>
     </header>
 
     <nav class="nav-tabs">
-      <button class="nav-tab active" onclick="cambiarPestana('clientes')">Clientes</button>
-      <button class="nav-tab" onclick="cambiarPestana('productos')">Productos</button>
+      <button class="nav-tab active" onclick="cambiarPestana('clientes')">Clientes y Claves</button>
+      <button class="nav-tab" onclick="cambiarPestana('compradoras')">Top Compradores</button>
+      <button class="nav-tab" onclick="cambiarPestana('prendas')">Productos</button>
       <button class="nav-tab" onclick="cambiarPestana('lugares')">Lugares y Fechas</button>
       <button class="nav-tab" onclick="cambiarPestana('pedidos')">Pedidos</button>
       <button class="nav-tab" onclick="cambiarPestana('finanzas')">Finanzas</button>
     </nav>
 
+    <!-- Pestaña Clientes y Claves -->
     <div id="tab-clientes" class="tab-content active">
-      <h3 style="margin: 0 0 10px 0; color: #0f2942;">Clientes Registrados</h3>
-      <div id="admin-clients-list"></div>
+      <div class="form-box">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px;">
+          <h3 style="margin: 0;">Generar Clave Única de Descuento</h3>
+          <button class="pill-btn" onclick="recalcularTodosLosNivelesAdmin()">
+            Recalcular Niveles del Mes
+          </button>
+        </div>
+        <div class="form-grid">
+          <input type="text" id="new-cupon-dni" placeholder="Código cliente (opcional, ej. ADS-1234)" />
+          <select id="new-cupon-tipo">
+            <option value="porcentaje">Porcentaje (%)</option>
+            <option value="monto">Monto fijo ($ MXN)</option>
+          </select>
+          <input type="number" min="1" id="new-cupon-valor" placeholder="Valor (ej. 10 o 50)" />
+          <button class="btn-primary" style="margin: 0;" onclick="generarClaveUnicaAdmin()">
+            Generar Clave
+          </button>
+        </div>
+      </div>
+
+      <h3 style="margin: 0 0 10px 0;">Clientes Registrados</h3>
+      <div id="admin-clients-list" style="margin-bottom: 22px;"></div>
+
+      <h3 style="margin: 0 0 10px 0;">Claves Únicas Emitidas</h3>
+      <div id="admin-cupones-list"></div>
     </div>
 
-    <div id="tab-productos" class="tab-content">
+    <!-- Pestaña Top Compradores -->
+    <div id="tab-compradoras" class="tab-content">
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px;">
+        <div>
+          <h3 style="margin: 0;">Ranking de Gasto por Cliente</h3>
+          <small style="color: #aaa;">Total acumulado por cliente para identificar tu Top 3 y premiarlos</small>
+        </div>
+        <select id="filtro-periodo-compradoras" onchange="cargarTopCompradorasAdmin()" style="width: auto; margin: 0; padding: 7px 12px;">
+          <option value="historico">Todo el historial</option>
+          <option value="mes">Este mes</option>
+        </select>
+      </div>
+
+      <div id="admin-top-compradoras-list"></div>
+    </div>
+
+    <!-- Pestaña Productos -->
+    <div id="tab-prendas" class="tab-content">
       <div class="form-box">
-        <h3 style="margin: 0 0 12px 0; color: #1558b0;">Agregar Nuevo Producto</h3>
-        <div class="form-grid" style="margin-bottom: 10px;">
+        <h3 style="margin: 0 0 10px 0;">Agregar Nuevo Producto</h3>
+        <div class="form-grid" style="margin-bottom: 8px;">
           <input type="text" id="new-prod-nombre" placeholder="Nombre del producto *" />
-          <input type="text" id="new-prod-categoria" placeholder="Categoría principal (ej. Ropa, Accesorios, Abarrotes)" />
-          <input type="text" id="new-prod-subcategoria" placeholder="Subcategoría opcional (ej. Pantalón, Gorras)" />
-          <input type="text" id="new-prod-talla" placeholder="Talla o presentación (ej. CH, M, G, Unitalla)" />
+          <input type="text" id="new-prod-categoria" placeholder="Categoría (ej. Abarrotes, Lácteos, Bebidas)" />
+          <input type="text" id="new-prod-talla" placeholder="Presentación (ej. 1 kg, Pieza, Litro)" />
           <input type="number" min="1" id="new-prod-precio" placeholder="Precio ($ MXN) *" />
-          <input type="number" min="0" id="new-prod-stock" placeholder="Stock / Existencias (ej. 5)" />
+          <input type="number" min="0" id="new-prod-stock" placeholder="Stock / Existencias (ej. 10)" />
         </div>
 
         <textarea
           id="new-prod-descripcion"
           rows="2"
-          placeholder="Descripción del producto..."
+          placeholder="Descripción del producto (marca, contenido, detalles o notas...)"
         ></textarea>
 
         <div class="form-grid" style="margin-top: 8px; align-items: center;">
           <div>
-            <input type="file" id="new-prod-archivo" accept="image/*" multiple />
+            <label style="display: inline-block; background: #262626; border: 1px dashed #007bff; color: #fff; padding: 7px 12px; font-size: 13px; font-weight: bold;">
+              Subir fotos (una o varias)
+              <input
+                type="file"
+                id="new-prod-archivo"
+                accept="image/*"
+                multiple
+                onchange="previsualizarArchivoPrenda(this)"
+                style="display: none;"
+              />
+            </label>
+            <span id="new-prod-archivo-nombre" style="margin-left: 8px; font-size: 12px; color: #aaa;">
+              Ningún archivo elegido
+            </span>
           </div>
 
-          <input
-            type="text"
-            id="new-prod-imagen"
-            placeholder="O URLs de imágenes separadas por coma"
-          />
+          <div style="display: flex; gap: 6px; align-items: center;">
+            <input
+              type="text"
+              id="new-prod-imagen"
+              placeholder="O URLs de imágenes separadas por coma"
+              style="margin: 0; flex: 1;"
+            />
+            <button type="button" class="pill-btn" onclick="agregarUrlNuevaPrenda()">
+              Añadir URL
+            </button>
+          </div>
 
-          <label style="display: flex; align-items: center; gap: 8px; font-size: 0.85rem; color: #1558b0; cursor: pointer;">
+          <label style="display: flex; align-items: center; gap: 8px; font-size: 13px; color: #ffd54f; font-weight: bold;">
             <input type="checkbox" id="new-prod-entrega-semana" style="width: 16px; height: 16px; margin: 0;" />
             <span>Entrega en +1 semana (por disponibilidad)</span>
           </label>
 
-          <button class="btn-primary" style="margin: 0;" onclick="crearProductoAdmin()">
+          <button id="btn-guardar-prenda" class="btn-primary" style="margin: 0;" onclick="crearPrendaAdmin()">
             Guardar Producto
           </button>
         </div>
+
+        <div id="new-prod-preview-list" style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px;"></div>
       </div>
 
-      <div id="admin-productos-list"></div>
+      <div id="admin-prendas-list"></div>
     </div>
 
+    <!-- Pestaña Lugares y Fechas -->
     <div id="tab-lugares" class="tab-content">
       <div class="form-box">
-        <h3 style="margin: 0 0 12px 0; color: #1558b0;">Agregar Punto de Entrega y Fecha</h3>
-        <div class="form-grid" style="grid-template-columns: repeat(3, minmax(180px, 1fr)); gap: 12px;">
-          <div>
-            <label for="new-hor-punto" style="display:block;font-size:0.78rem;font-weight:600;color:#27496d;margin-bottom:4px;">Punto de entrega</label>
-            <input type="text" id="new-hor-punto" placeholder="Ej. Local / Plaza" />
-          </div>
-          <div>
-            <label for="new-hor-fecha" style="display:block;font-size:0.78rem;font-weight:600;color:#27496d;margin-bottom:4px;">Fecha de entrega</label>
-            <input type="date" id="new-hor-fecha" />
-          </div>
-          <div>
-            <label for="new-hor-bloque" style="display:block;font-size:0.78rem;font-weight:600;color:#27496d;margin-bottom:4px;">Bloque horario</label>
-            <input type="text" id="new-hor-bloque" placeholder="Ej. 16:00 - 17:30" />
-          </div>
-          <div>
-            <label for="new-hor-cupo" style="display:block;font-size:0.78rem;font-weight:600;color:#27496d;margin-bottom:4px;">Cupo máximo</label>
-            <input type="number" min="1" id="new-hor-cupo" placeholder="Ej. 10" />
-          </div>
-          <div style="grid-column: span 2; display: flex; align-items: flex-end;">
-            <button class="btn-primary" style="margin: 0; height: 40px;" onclick="crearHorarioAdmin()">
-              Agregar Fecha
-            </button>
-          </div>
+        <h3 style="margin: 0 0 10px 0;">Agregar Punto de Entrega y Fecha</h3>
+        <div class="form-grid">
+          <input type="text" id="new-hor-punto" placeholder="Punto de entrega (ej. Local Don Silverio)" />
+          <input type="text" id="new-hor-descripcion" placeholder="Descripción corta (ej. Calle principal / referencia)" />
+          <input type="date" id="new-hor-fecha" />
+          <input type="text" id="new-hor-bloque" placeholder="Bloque horario (ej. 16:00 - 17:30)" />
+          <input type="number" min="1" id="new-hor-cupo" placeholder="Cupo máximo (ej. 10)" />
+          <button class="btn-primary" style="margin: 0;" onclick="crearHorarioAdmin()">
+            Agregar Fecha
+          </button>
         </div>
       </div>
 
       <div id="admin-lugares-list"></div>
     </div>
 
+    <!-- Pestaña Pedidos -->
     <div id="tab-pedidos" class="tab-content">
-      <div style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid #e3eef9;">
-        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;">
-          <div>
-            <h3 style="margin: 0; color: #1558b0;">Control de Pedidos y Entregas</h3>
-            <small id="admin-pedidos-contador" style="color: #557391;">Mostrando pedidos</small>
-          </div>
-          <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
-            <select id="filtro-estado-pedido" onchange="cargarPedidosAdmin()" style="width: auto; min-width: 175px; margin: 0; padding: 8px 10px;">
-              <option value="todos">Todos los estados</option>
-              <option value="aceptado">aceptado</option>
-              <option value="confirmacion de pago">confirmacion de pago</option>
-              <option value="pagado">pagado</option>
-              <option value="entregado">entregado</option>
-              <option value="cancelado">cancelado</option>
-            </select>
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px;">
+        <h3 style="margin: 0;">Control de Pedidos y Entregas</h3>
+        <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
+          <select id="filtro-fecha-pedido" onchange="cargarPedidosAdmin()" style="width: auto; margin: 0; padding: 7px 12px;">
+            <option value="todas">Todas las fechas</option>
+            <option value="hoy">Entregas de hoy</option>
+            <option value="proximos_3">Próximos 3 días</option>
+            <option value="proximos_7">Próximos 7 días</option>
+            <option value="fecha_especifica">Fecha seleccionada en calendario</option>
+          </select>
 
-            <button class="pill-btn" style="background: #1d6fd8; border-color: #1d6fd8; color: #ffffff;" onclick="abrirEscanerQrAdmin('pedidos')">
-              📷 Escanear QR
+          <select id="filtro-estado-pedido" onchange="cargarPedidosAdmin()" style="width: auto; margin: 0; padding: 7px 12px;">
+            <option value="todos">Todos los estados</option>
+            <option value="aceptado">aceptado</option>
+            <option value="confirmacion de pago">confirmacion de pago</option>
+            <option value="pagado">pagado</option>
+            <option value="entregado">entregado</option>
+            <option value="cancelado">cancelado</option>
+          </select>
+
+          <button class="pill-btn" onclick="alternarCalendarioPedidosAdmin()">
+            Calendario
+          </button>
+
+          <button class="pill-btn" style="background: #28a745; border-color: #28a745;" onclick="abrirEscanerQrAdmin('pedidos')">
+            Escanear QR
+          </button>
+        </div>
+      </div>
+
+      <div id="admin-pedidos-calendar-box" class="admin-calendar-box">
+        <div class="calendar-header">
+          <button class="pill-btn" onclick="cambiarMesCalendarioPedidos(-1)">◀</button>
+          <strong id="calendar-month-label" style="text-transform: capitalize;">Mes y Año</strong>
+          <div style="display: flex; gap: 6px; align-items: center;">
+            <button class="pill-btn" onclick="limpiarSeleccionCalendarioPedidos()" style="font-size: 12px; padding: 5px 10px;">
+              Ver todos los días
             </button>
+            <button class="pill-btn" onclick="cambiarMesCalendarioPedidos(1)">▶</button>
           </div>
         </div>
+
+        <div class="calendar-weekdays">
+          <div>Dom</div>
+          <div>Lun</div>
+          <div>Mar</div>
+          <div>Mié</div>
+          <div>Jue</div>
+          <div>Vie</div>
+          <div>Sáb</div>
+        </div>
+
+        <div id="admin-pedidos-calendar" class="calendar-grid"></div>
       </div>
 
       <div id="admin-pedidos-container"></div>
     </div>
 
+    <!-- Pestaña Finanzas -->
     <div id="tab-finanzas" class="tab-content">
-      <h3 style="margin: 0 0 14px 0; color: #1558b0;">Resumen Financiero</h3>
+      <h3 style="margin: 0 0 14px 0;">Resumen Financiero, Métodos de Pago y Gráficas</h3>
       <div id="admin-finanzas-panel"></div>
     </div>
   </section>
@@ -655,44 +798,54 @@
   <!-- ==========================================
        4. MODALES DE CLIENTE
        ========================================== -->
+
+  <!-- Visor grande de fotos de producto -->
   <div id="gallery-modal" class="modal-overlay">
     <div class="modal-card" style="max-width: 600px;">
       <div class="modal-header">
         <div>
           <h3 id="gallery-title">Producto</h3>
-          <small id="gallery-subtitle" style="color: #557391;"></small>
+          <small id="gallery-subtitle" style="color: #aaa;"></small>
         </div>
-        <button class="close-btn" onclick="cerrarGaleria()">✕</button>
+        <button class="close-btn" onclick="cerrarGaleriaPrenda()">✕</button>
       </div>
 
-      <div style="position: relative; background: #f2f8fe; border: 1px solid #cfe0f2; border-radius: 10px; padding: 8px; text-align: center;">
+      <div style="position: relative; background: #141414; border: 1px solid #333; padding: 10px; text-align: center;">
         <img
           id="gallery-main-img"
           src=""
           alt="Foto de producto"
-          style="width: 100%; max-height: 380px; object-fit: contain; border-radius: 8px; display: block; margin: 0 auto;"
+          style="width: 100%; max-height: 400px; object-fit: contain; display: block; margin: 0 auto;"
         />
         <button
-          onclick="moverGaleria(-1)"
-          style="position: absolute; top: 50%; left: 14px; transform: translateY(-50%); width: 36px; height: 36px; border-radius: 50%; border: 1px solid #b8d1ea; background: rgba(255,255,255,0.92); color: #1558b0; font-weight: bold; cursor: pointer;"
+          id="gallery-prev-btn"
+          onclick="moverGaleriaPrenda(-1)"
+          aria-label="Foto anterior"
+          style="position: absolute; top: 50%; left: 12px; transform: translateY(-50%); width: 36px; height: 36px; border: 1px solid #666; background: #222; color: #fff; font-size: 16px;"
         >
           ◀
         </button>
         <button
-          onclick="moverGaleria(1)"
-          style="position: absolute; top: 50%; right: 14px; transform: translateY(-50%); width: 36px; height: 36px; border-radius: 50%; border: 1px solid #b8d1ea; background: rgba(255,255,255,0.92); color: #1558b0; font-weight: bold; cursor: pointer;"
+          id="gallery-next-btn"
+          onclick="moverGaleriaPrenda(1)"
+          aria-label="Foto siguiente"
+          style="position: absolute; top: 50%; right: 12px; transform: translateY(-50%); width: 36px; height: 36px; border: 1px solid #666; background: #222; color: #fff; font-size: 16px;"
         >
           ▶
         </button>
       </div>
 
-      <div style="margin-top: 10px; font-size: 0.82rem; color: #557391;">
-        <span id="gallery-counter">Foto 1 de 1</span>
+      <div style="margin-top: 8px;">
+        <span id="gallery-counter" style="font-size: 12px; color: #aaa;">Foto 1 de 1</span>
       </div>
-      <p id="gallery-description" style="margin: 10px 0 0 0; font-size: 0.9rem; color: #27496d;"></p>
+
+      <div id="gallery-thumbs" style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px;"></div>
+
+      <p id="gallery-description" style="margin: 12px 0 0 0; font-size: 13px; color: #ddd; line-height: 1.45;"></p>
     </div>
   </div>
 
+  <!-- Carrito -->
   <div id="cart-modal" class="modal-overlay">
     <div class="modal-card">
       <div class="modal-header">
@@ -700,29 +853,51 @@
         <button class="close-btn" onclick="cerrarCarrito()">✕</button>
       </div>
 
-      <div id="cart-week-delay-banner" style="display: none; background: #eaf4ff; border: 1px solid #8ab8e6; color: #1558b0; border-radius: 8px; padding: 10px; font-size: 0.82rem; margin-bottom: 12px;"></div>
-      <div id="cart-items" style="margin-bottom: 14px;"></div>
+      <div id="cart-tier-banner" style="background: #262626; border: 1px solid #444; padding: 10px; font-size: 12px; margin-bottom: 10px;"></div>
+      <div id="cart-week-delay-banner" style="display: none; background: #3b2d00; border: 1px solid #f39c12; color: #ffd54f; padding: 10px; font-size: 12px; margin-bottom: 12px;"></div>
 
-      <div style="background: #f3f8fd; border: 1px solid #cfe0f2; border-radius: 8px; padding: 12px; margin-bottom: 14px;">
-        <label style="font-size: 0.82rem; color: #27496d; display: block;">Punto de entrega</label>
+      <div id="cart-items" style="margin-bottom: 12px;"></div>
+
+      <div style="background: #181818; border: 1px solid #333; padding: 12px; margin-bottom: 12px;">
+        <label style="font-size: 12px; color: #aaa; display: block; margin-bottom: 4px;">Clave única de descuento</label>
+        <div style="display: flex; gap: 8px; align-items: center;">
+          <input type="text" id="input-cupon-cliente" placeholder="Ej. ADS-ABC123" style="margin: 0; flex: 1;" />
+          <button class="pill-btn" onclick="aplicarClaveUnicaCarrito()">Aplicar</button>
+        </div>
+        <div id="cupon-feedback" style="font-size: 12px; color: #aaa; margin-top: 6px;">
+          Ingresa una clave única emitida por Abarrotes Don Silverio
+        </div>
+      </div>
+
+      <div style="background: #181818; border: 1px solid #333; padding: 12px; margin-bottom: 12px;">
+        <label style="font-size: 12px; color: #aaa; display: block;">Punto de entrega</label>
         <select id="select-punto-entrega" onchange="actualizarHorariosDisponibles()">
           <option value="">Cargando lugares...</option>
         </select>
 
-        <label style="font-size: 0.82rem; color: #27496d; display: block; margin-top: 6px;">Fecha y horario disponible</label>
+        <label style="font-size: 12px; color: #aaa; display: block; margin-top: 6px;">Fecha y horario disponible</label>
         <select id="select-horario-entrega">
           <option value="">Selecciona primero un lugar</option>
         </select>
       </div>
 
-      <div style="background: #f8fbff; border: 1px solid #cfe0f2; border-radius: 8px; padding: 12px; font-size: 0.9rem;">
-        <div style="display: flex; justify-content: space-between; margin-bottom: 6px;">
+      <div style="background: #262626; border: 1px solid #444; padding: 12px; font-size: 14px; line-height: 1.6;">
+        <div style="display: flex; justify-content: space-between;">
           <span>Subtotal:</span>
           <strong id="cart-subtotal">$0 MXN</strong>
         </div>
-        <div style="display: flex; justify-content: space-between; font-size: 1.05rem;">
+        <div style="display: flex; justify-content: space-between; color: #ffd54f;">
+          <span>Descuento Premium (6%):</span>
+          <strong id="cart-premium-discount">-$0 MXN</strong>
+        </div>
+        <div style="display: flex; justify-content: space-between; color: #66d982;">
+          <span>Descuento por clave:</span>
+          <strong id="cart-discount">-$0 MXN</strong>
+        </div>
+        <hr style="border: none; border-top: 1px solid #444; margin: 8px 0;" />
+        <div style="display: flex; justify-content: space-between; font-size: 16px;">
           <span>Total a pagar:</span>
-          <strong id="cart-total" style="color: #1558b0;">$0 MXN</strong>
+          <strong id="cart-total">$0 MXN</strong>
         </div>
       </div>
 
@@ -732,6 +907,7 @@
     </div>
   </div>
 
+  <!-- Opciones de Pago -->
   <div id="payment-options-modal" class="modal-overlay">
     <div class="modal-card">
       <div class="modal-header">
@@ -739,19 +915,70 @@
         <button class="close-btn" onclick="cerrarOpcionesPago()">✕</button>
       </div>
 
-      <div style="background: #f3f8fd; border: 1px solid #cfe0f2; border-radius: 8px; padding: 12px; margin-bottom: 14px; font-size: 0.88rem;">
-        <div><strong>Total:</strong> <span id="payment-total-text" style="color: #1558b0; font-weight: bold;">$0 MXN</span></div>
+      <div style="background: #181818; border: 1px solid #333; padding: 12px; margin-bottom: 12px; font-size: 13px;">
+        <div><strong>Total:</strong> <span id="payment-total-text" style="color: #66d982; font-weight: bold;">$0 MXN</span></div>
+        <div style="margin-top: 6px;">
+          <strong>Concepto a incluir:</strong>
+          <span id="payment-concepto-text" style="color: #ffd54f; font-family: monospace;">-</span>
+          <button onclick="copiarConceptoPago()" style="margin-left: 6px; padding: 3px 8px; font-size: 11px; border: 1px solid #555; background: #2b2b2b; color: #fff;">
+            Copiar
+          </button>
+        </div>
       </div>
 
-      <button class="btn-primary" onclick="finalizarCompra('efectivo')">
-        Confirmar Pago en Efectivo y Generar QR
-      </button>
-      <button class="btn-secondary" onclick="finalizarCompra('transferencia')">
-        Confirmar Transferencia y Generar QR
-      </button>
+      <div style="display: flex; gap: 6px; margin-bottom: 12px;">
+        <button id="btn-tab-efectivo" onclick="seleccionarMetodoPagoModal('efectivo')" style="flex: 1; padding: 8px; border: 1px solid #555; background: #28a745; color: #fff; font-weight: bold; font-size: 12px;">
+          Efectivo
+        </button>
+        <button id="btn-tab-mercadopago" onclick="seleccionarMetodoPagoModal('mercadopago')" style="flex: 1; padding: 8px; border: 1px solid #555; background: #262626; color: #ddd; font-weight: bold; font-size: 12px;">
+          Tarjeta (MP)
+        </button>
+        <button id="btn-tab-transferencia" onclick="seleccionarMetodoPagoModal('transferencia')" style="flex: 1; padding: 8px; border: 1px solid #555; background: #262626; color: #ddd; font-weight: bold; font-size: 12px;">
+          Transferencia
+        </button>
+      </div>
+
+      <div id="panel-pago-efectivo" style="background: #181818; border: 1px solid #333; padding: 12px; margin-bottom: 12px; font-size: 13px;">
+        <p style="margin: 0 0 10px 0;">
+          Pagarás en <strong>efectivo al momento de tu entrega</strong> en el punto y horario acordado.
+        </p>
+        <button class="btn-primary" style="background: #28a745;" onclick="finalizarCompra('efectivo')">
+          Confirmar Pago en Efectivo y Generar QR
+        </button>
+      </div>
+
+      <div id="panel-pago-mercadopago" style="display: none; background: #181818; border: 1px solid #333; padding: 12px; margin-bottom: 12px; font-size: 13px;">
+        <p style="margin: 0 0 8px 0;">
+          Pago con <strong>tarjeta en una sola exhibición (pago inmediato, sin meses sin intereses)</strong> vía Mercado Pago.
+        </p>
+        <button class="btn-primary" style="background: #007bff;" onclick="finalizarCompra('tarjeta')">
+          Pagar con Tarjeta (Inmediato) y Generar QR
+        </button>
+      </div>
+
+      <div id="panel-pago-transferencia" style="display: none; background: #181818; border: 1px solid #333; padding: 12px; margin-bottom: 12px; font-size: 13px;">
+        <div style="margin-bottom: 10px;">
+          <strong>Mercado Pago · José Raul Aguirre Rodriguez</strong><br>
+          CLABE: <code>722969020396552098</code>
+          <button onclick="copiarTextoRapido('722969020396552098', 'CLABE')" style="margin-left: 6px; padding: 2px 8px; font-size: 11px; border: 1px solid #555; background: #2b2b2b; color: #fff;">
+            Copiar
+          </button>
+        </div>
+
+        <div style="margin-top: 10px; display: flex; flex-wrap: wrap; gap: 8px;">
+          <a id="wa-link-raul" target="_blank" rel="noopener" style="flex: 1; text-align: center; background: #25d366; color: #111; font-weight: bold; padding: 8px 10px; text-decoration: none; font-size: 12px;">
+            WhatsApp Raul (951 423 5423)
+          </a>
+        </div>
+
+        <button class="btn-primary" onclick="finalizarCompra('transferencia')">
+          Confirmar Transferencia y Generar QR
+        </button>
+      </div>
     </div>
   </div>
 
+  <!-- Comprobante QR -->
   <div id="qr-receipt-modal" class="modal-overlay">
     <div class="modal-card" style="text-align: center;">
       <div class="modal-header">
@@ -759,12 +986,16 @@
         <button class="close-btn" onclick="cerrarQrReceiptModal()">✕</button>
       </div>
 
-      <canvas id="qr-receipt-canvas" width="200" height="200" style="border: 1px solid #cfe0f2; border-radius: 10px; background: #ffffff; padding: 6px; display: block; margin: 0 auto 10px auto;"></canvas>
-      <div id="qr-receipt-code" style="font-family: monospace; font-weight: bold; color: #1558b0; font-size: 1rem; margin-bottom: 12px;"></div>
-      <div id="qr-receipt-details" style="background: #f3f8fd; border: 1px solid #cfe0f2; border-radius: 8px; padding: 12px; text-align: left; font-size: 0.84rem;"></div>
+      <div id="qr-receipt-week-notice" style="display: none; background: #3b2d00; border: 1px solid #f39c12; color: #ffd54f; padding: 10px; font-size: 13px; margin-bottom: 12px; text-align: left;"></div>
+
+      <canvas id="qr-receipt-canvas" width="200" height="200" style="border: 1px solid #555; background: #fff; padding: 6px; display: block; margin: 0 auto 10px auto;"></canvas>
+      <div id="qr-receipt-code" style="font-family: monospace; font-weight: bold; font-size: 15px; margin-bottom: 12px;"></div>
+
+      <div id="qr-receipt-details" style="background: #181818; border: 1px solid #333; padding: 12px; text-align: left; font-size: 13px; line-height: 1.5;"></div>
     </div>
   </div>
 
+  <!-- Mis Pedidos -->
   <div id="my-orders-modal" class="modal-overlay">
     <div class="modal-card">
       <div class="modal-header">
@@ -781,11 +1012,11 @@
   <div id="qr-scanner-modal" class="modal-overlay">
     <div class="modal-card">
       <div class="modal-header">
-        <h3 id="qr-scanner-title">📷 Lector QR de Pedidos</h3>
+        <h3 id="qr-scanner-title">Lector QR de Pedidos</h3>
         <button class="close-btn" onclick="cerrarEscanerQrAdmin()">✕</button>
       </div>
 
-      <p id="qr-scanner-status" style="font-size: 0.85rem; color: #4a6885; margin: 0 0 10px 0;">
+      <p id="qr-scanner-status" style="font-size: 13px; color: #aaa; margin: 0 0 10px 0;">
         Preparando cámara...
       </p>
 
@@ -793,15 +1024,24 @@
         id="qr-scanner-video"
         playsinline
         muted
-        style="width: 100%; max-height: 260px; background: #0f2942; border-radius: 8px; object-fit: cover; margin-bottom: 12px;"
+        style="width: 100%; max-height: 260px; background: #000; border: 1px solid #444; object-fit: cover; margin-bottom: 12px;"
       ></video>
 
-      <label style="font-size: 0.82rem; color: #27496d; display: block;">Código QR manual o escaneado:</label>
-      <input type="text" id="qr-manual-input" placeholder="Ej. QR-DS-1234-987654" />
-      <button class="btn-primary" onclick="confirmarEntregaPorCodigoQr()">
+      <label style="font-size: 12px; color: #aaa; display: block;">Código QR manual o escaneado:</label>
+      <input type="text" id="qr-manual-input" placeholder="Ej. QR-ADS-1234-987654" />
+      <button class="btn-primary" style="background: #28a745;" onclick="confirmarEntregaPorCodigoQr()">
         Marcar como ENTREGADO
       </button>
     </div>
+  </div>
+
+  <!-- Aviso flotante de nuevo pedido -->
+  <div id="order-toast">
+    <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 4px;">
+      <strong>Nueva compra en Abarrotes Don Silverio</strong>
+      <button onclick="ocultarAvisoPedido()" style="background: none; border: none; color: #aaa; font-weight: bold;">✕</button>
+    </div>
+    <div id="order-toast-body"></div>
   </div>
 
   <script type="module" src="/src/main.js"></script>
