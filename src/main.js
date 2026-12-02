@@ -1735,4 +1735,3 @@ async function procesarQrEntrega(codigo) {
     alert('No se pudo confirmar la entrega.')
   }
 }
-```[cite: 14]
